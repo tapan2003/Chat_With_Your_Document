@@ -1,33 +1,30 @@
-# Chat With Document
+﻿# Chat With Your Document
 
-Imagine having a chat with a document! This project makes it possible. You can ask questions about a document's content, and it'll respond like a real conversation. It's like having a virtual study buddy who knows everything in the document! Whether you're curious about a topic or need help understanding something, just ask, and the system will provide clear and helpful answers. It's like having a personal tutor right at your fingertips!
+A Streamlit app for asking questions about uploaded documents and viewing the source passages behind answers.
 
-# How to Run on Your Local PC/Laptop
+## Features
 
-1. Download or clone this repository to your local machine.
+- Upload PDF, DOCX, TXT or Markdown files directly in the app.
+- Break documents into overlapping passages and index them using TF-IDF.
+- Retrieve relevant passages with cosine similarity and display their source and page references.
+- Local extractive answers without an API key, or optional Gemini-generated answers using retrieved context.
+- With Gemini selected, only retrieved passages and the question are sent with the request. An API key can be entered in the sidebar or set using GEMINI_API_KEY.
 
-2. Create a folder named data in the root directory of the repository. Upload the document you want to interact with into this data folder.
+## Run
 
-3. Open the Python script (ChatWithDocument.py) in an editor. Locate the lines where "Your_Gemini_API_Key" is used. Replace "Your_Gemini_API_Key" with your Gemini Pro API key. (You can sign up for a free key if you don't have one yet).
+```bash
+pip install -r requirements.txt
+streamlit run ChatWithDocument.py
+```
 
-4. Open a terminal or command prompt. Navigate to the directory where you downloaded/cloned the repository.
+The app supports text-based PDFs. Scans require OCR first. Each question is retrieved independently; conversation messages are displayed for context. Local answers quote matching sentences, and the Gemini mode is optional. The local retrieval benchmark is a small functional check, not a general language-model quality evaluation.
 
-5. Run the following command: <br>
-<b>streamlit run ChatWithDocument.py</b><br>
-This will start the Streamlit application and open it in your default web browser.
+## Evaluation
 
-6. Once the application is running, you can interactively chat with the document by typing questions or queries into the chat interface.
+```bash
+python evaluate.py
+```
 
-# Key Features
+The evaluation covers document parsing, relevant passage retrieval, source attribution, and questions with no matching passage.
 
-- Engage in interactive conversations with documents through a chat-like interface.
-- Ability to read various document formats including .doc, .pdf, .txt, etc.
-- Automatically indexes the content of the document for efficient retrieval of information.
-- Simple steps to download, set up, and run the application on your local PC/laptop.
-
-# Technologies Used:
-
-- Python
-- Streamlit
-- Gemini language model
-- Google Generative AI
+Gemini integration uses the [Google Gen AI SDK](https://ai.google.dev/gemini-api/docs). Choose an available model in the sidebar. Live API testing requires an active user-provided key.
